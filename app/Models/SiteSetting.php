@@ -43,6 +43,6 @@ class SiteSetting extends Model
 
     public function assetUrl(string $key): string
     {
-        return $this->option($key) ? route('site.asset', ['type' => $key, 'v' => pathinfo($this->option($key), PATHINFO_FILENAME)]) : asset('nusa.svg');
+        return $this->option($key) ? route('site.asset', ['type' => $key, 'v' => pathinfo($this->option($key), PATHINFO_FILENAME)]) : asset('pixelkit.svg');
     }
 }

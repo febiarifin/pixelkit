@@ -1,6 +1,12 @@
-# Nusa
+# PixelKit
 
-Template aplikasi Laravel 13 untuk PHP 8.3 ke atas dengan Blade, Tailwind CSS 4, Vite, Font Awesome Free 7, dan Plus Jakarta Sans. Teks antarmuka menggunakan bahasa Indonesia. Semua aset tampilan disajikan secara lokal.
+PixelKit adalah starter kit Laravel 13 untuk PHP 8.3 ke atas. Buat menu beserta tabelnya, atur hak akses hingga tingkat kolom, dan terbitkan halaman dari data yang sama melalui panel admin.
+
+Antarmuka berbahasa Indonesia menggunakan Blade, Tailwind CSS 4, Vite, Font Awesome Free 7, dan Plus Jakarta Sans. Semua aset tampilan disajikan secara lokal.
+
+[Instalasi Windows](#memulai-proyek-di-windows) · [Instalasi Composer](#memulai-dengan-composer) · [Galeri fitur](#galeri-fitur) · [Panduan penggunaan](#akses-dan-pengaturan)
+
+[![Dashboard PixelKit menampilkan jumlah pengguna, role, administrator, pengguna terbaru, dan status situs](resources/screenshots/dashboard.png)](resources/screenshots/dashboard.png)
 
 ## Memulai proyek di Windows
 
@@ -37,6 +43,50 @@ Setup memasang paket PHP, menyalin contoh konfigurasi bila perlu, membuat kunci 
 Di lingkungan lokal yang belum memiliki admin, seeder memakai `admin@example.test` dan menampilkan kata sandi acak satu kali di terminal. Untuk memilih akun sendiri, isi `ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` di `.env`. Terapkan ulang cache konfigurasi jika digunakan. Di luar lingkungan lokal dan pengujian, email serta kata sandi wajib diatur untuk membuat admin baru. Gunakan kata sandi khusus instalasi sepanjang 8–72 karakter.
 
 Menjalankan ulang seeder tidak mengganti nama atau kata sandi admin yang sudah terdaftar. Jika email belum diatur dan sudah ada admin, seeder melewati pembuatan akun. Email milik pengguna non-admin akan ditolak. Hapus kata sandi awal dari konfigurasi setelah akun aktif.
+
+## Galeri fitur
+
+Contoh berikut menggunakan data simulasi untuk situs kursus. Menu Kelas, Kategori, dan Artikel dibuat khusus untuk contoh ini. Klik gambar untuk melihat ukuran penuh.
+
+### Pengguna dan hak akses
+
+Admin dapat mencari pengguna, menyaring daftar berdasarkan role, dan menentukan siapa yang boleh melihat, menambah, mengedit, atau menghapus data. Pada contoh ini, Member dapat melihat semua kelas dan hanya dapat mengedit kelas miliknya.
+
+| Manajemen pengguna | Hak akses per menu |
+| --- | --- |
+| [![Daftar pengguna dengan pencarian dan filter role](resources/screenshots/pengguna.png)](resources/screenshots/pengguna.png) | [![Izin Member untuk setiap menu dengan cakupan Semua data dan Data sendiri](resources/screenshots/hak-akses-role.png)](resources/screenshots/hak-akses-role.png) |
+
+### Menu dan data
+
+Menambahkan menu Kelas membuat tabel untuk menyimpan data kelas. Kolom Kategori dan Pengajar mengambil nilai dari relasi sehingga daftar menampilkan nama yang mudah dibaca.
+
+| Manajemen menu | Data kelas |
+| --- | --- |
+| [![Pengaturan urutan, ikon, alamat, dan status menu di panel admin](resources/screenshots/manajemen-menu.png)](resources/screenshots/manajemen-menu.png) | [![Daftar kelas dengan kategori, level, durasi, pengajar, dan status publikasi](resources/screenshots/data-kelas.png)](resources/screenshots/data-kelas.png) |
+
+### Struktur tabel dan izin kolom
+
+Kolom berlabel **Kategori** disimpan sebagai `category_id` dan terhubung ke menu Kategori. Pada role Member, kolom **Pengajar** hanya bisa dibaca dan **Catatan internal** disembunyikan.
+
+| Pengaturan tabel | Hak akses per kolom |
+| --- | --- |
+| [![Pengaturan nama tabel courses, label kolom, nama kolom database, dan sumber relasi Kategori](resources/screenshots/pengaturan-tabel.png)](resources/screenshots/pengaturan-tabel.png) | [![Pilihan Lihat dan edit, Hanya lihat, atau Sembunyikan untuk tiap kolom menu Kelas](resources/screenshots/hak-akses-kolom.png)](resources/screenshots/hak-akses-kolom.png) |
+
+### Dari Page Generator ke katalog publik
+
+Pilih menu Kelas sebagai sumber, susun urutan kolom, lalu batasi hasil ke kelas berstatus **Terbit**. Katalog menampilkan tiga kartu per halaman, pencarian, dan tombol untuk membuka detail kelas.
+
+| Editor Page Generator | Hasil halaman publik |
+| --- | --- |
+| [![Editor halaman dengan sumber data Kelas, tata letak kartu, dan pilihan kolom](resources/screenshots/page-generator.png)](resources/screenshots/page-generator.png) | [![Katalog kelas dengan pencarian, kartu kelas, tombol Lihat kelas, dan navigasi halaman](resources/screenshots/katalog-kelas.png)](resources/screenshots/katalog-kelas.png) |
+
+### Identitas dan beranda
+
+Ubah nama, logo, favicon, dan warna utama di Pengaturan situs. Pada contoh ini, beranda bawaan tetap aktif dan pengunjung dapat membuka katalog melalui navigasi utama.
+
+| Pengaturan situs | Beranda PixelKit |
+| --- | --- |
+| [![Pengaturan identitas PixelKit, pendaftaran akun, dan landing page](resources/screenshots/pengaturan-situs.png)](resources/screenshots/pengaturan-situs.png) | [![Beranda PixelKit dengan navigasi Katalog kelas dan tombol Masuk serta Daftar](resources/screenshots/beranda.png)](resources/screenshots/beranda.png) |
 
 ## Akses dan pengaturan
 
@@ -222,7 +272,7 @@ Pengaturan **Tampil** berlaku untuk tampilan daftar semua role. Hak akses kolom 
 | --- | --- |
 | Nama dan zona waktu | **Pengaturan situs → Identitas**, `APP_NAME` sebagai nama bawaan dan `APP_TIMEZONE` dalam `.env` |
 | Warna dan font | **Pengaturan situs → Identitas** dan bagian `@theme` di `resources/css/app.css` |
-| Logo dan ilustrasi | **Pengaturan situs → Identitas**, `public/nusa.svg`, `public/stack.svg`, dan komponen `brand` serta `stack` |
+| Logo dan ilustrasi | **Pengaturan situs → Identitas**, `public/pixelkit.svg`, `public/stack.svg`, dan komponen `brand` serta `stack` |
 | Page Generator | `resources/views/pages`, `resources/css/pages.css` dan `resources/js/page-builder.js` |
 | Beranda dan FAQ | `resources/views/welcome.blade.php` dan `resources/css/landing.css` |
 | Navigasi panel | **Manajemen menu**, `app/Models/Menu.php`, `resources/views/components/panel.blade.php` dan `resources/css/panel.css` |
