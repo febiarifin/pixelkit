@@ -4,7 +4,7 @@ PixelKit adalah starter kit Laravel 13 untuk PHP 8.3 ke atas. Buat menu beserta 
 
 Antarmuka berbahasa Indonesia menggunakan Blade, Tailwind CSS 4, Vite, Font Awesome Free 7, dan Plus Jakarta Sans. Semua aset tampilan disajikan secara lokal.
 
-[Instalasi Windows](#memulai-proyek-di-windows) · [Instalasi Composer](#memulai-dengan-composer) · [Galeri fitur](#galeri-fitur) · [Panduan penggunaan](#akses-dan-pengaturan)
+[Instalasi Windows](#memulai-proyek-di-windows) · [Instalasi Composer](#memulai-dengan-composer) · [Demo PixelKit](#demo-pixelkit) · [Galeri fitur](#galeri-fitur) · [Panduan penggunaan](#akses-dan-pengaturan)
 
 [![Dashboard PixelKit menampilkan jumlah pengguna, role, administrator, pengguna terbaru, dan status situs](resources/screenshots/dashboard.png)](resources/screenshots/dashboard.png)
 
@@ -44,9 +44,36 @@ Di lingkungan lokal yang belum memiliki admin, seeder memakai `admin@example.tes
 
 Menjalankan ulang seeder tidak mengganti nama atau kata sandi admin yang sudah terdaftar. Jika email belum diatur dan sudah ada admin, seeder melewati pembuatan akun. Email milik pengguna non-admin akan ditolak. Hapus kata sandi awal dari konfigurasi setelah akun aktif.
 
+## Demo PixelKit
+
+Untuk mencoba aplikasi dengan data yang sama seperti di galeri, jalankan perintah berikut setelah setup di Windows.
+
+```powershell
+.\local.cmd demo
+```
+
+Pintasan ini membuat database SQLite terpisah di `database/pixelkit-demo.sqlite`, menjalankan migrasi dan `DemoSeeder`, lalu membuka server lokal di port 8014. Konfigurasi `.env` project utama tetap sama. Buka [halaman masuk](http://127.0.0.1:8014/login) untuk mencoba panel atau [Katalog kelas](http://127.0.0.1:8014/p/katalog-kelas) untuk melihat halaman publik.
+
+**Simpan kata sandi saat pertama kali menjalankan demo.** Terminal menampilkan satu akun per role dengan kata sandi acak. Gunakan akun Dara Putri untuk melihat dashboard seperti di galeri.
+
+| Role | Nama | Email |
+| --- | --- | --- |
+| Admin | Dara Putri | `dara.putri@example.test` |
+| Member | Aditya Wijaya | `aditya.wijaya@example.test` |
+| Editor | Sinta Laras | `sinta.laras@example.test` |
+| Kontributor | Rama Saputra | `rama.saputra@example.test` |
+
+Demo berisi 18 pengguna, 4 role, menu Kelas, Kategori, dan Artikel, 5 kategori, 8 kelas, dan 4 halaman. Katalog menampilkan 6 kelas berstatus Terbit. Dua kelas lainnya tetap berupa draf. Menjalankan ulang demo mempertahankan data dan kata sandi.
+
+Untuk menjalankan seeder langsung dengan Artisan, gunakan database demo kosong yang sudah dimigrasikan. Jalankan sebelum membuat akun atau menjalankan `AdminSeeder`. Seeder memeriksa data yang sudah ada untuk mencegah pencampuran data demo dengan data project.
+
+```sh
+php artisan db:seed --class=DemoSeeder
+```
+
 ## Galeri fitur
 
-Contoh berikut menggunakan data simulasi untuk situs kursus. Menu Kelas, Kategori, dan Artikel dibuat khusus untuk contoh ini. Klik gambar untuk melihat ukuran penuh.
+Gambar berikut memakai data [demo PixelKit](#demo-pixelkit). Klik gambar untuk melihat ukuran penuh.
 
 ### Pengguna dan hak akses
 
